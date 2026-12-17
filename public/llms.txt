@@ -1,0 +1,20 @@
+# craft-motion
+
+> Ten Motion-powered shadcn/ui components for high-craft UI transitions. Install any one with `npx shadcn@latest add https://tusharxclaude.github.io/craft-motion/r/<name>.json`; it lands in components/ui/<name>.tsx. All are client components, keyboard accessible, respect prefers-reduced-motion, and depend on `motion`.
+
+## Components
+
+- [toggle-squash](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/toggle-squash.md): switch whose knob stretches as it slides. Use for on/off settings.
+- [hold-to-confirm](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/hold-to-confirm.md): press-and-hold ring for destructive actions.
+- [magnetic-button](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/magnetic-button.md): CTA that leans toward the cursor.
+- [pill-tabs](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/pill-tabs.md): tabs / segmented control with a gliding highlight.
+- [skeleton-handoff](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/skeleton-handoff.md): skeleton-to-content crossfade with no layout shift.
+- [progress-button](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/progress-button.md): async button that becomes a spinner or bar, then a tick.
+- [origin-menu](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/origin-menu.md): dropdown menu that grows from its trigger.
+- [search-expand](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/search-expand.md): search icon that widens into a field.
+- [velocity-tilt](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/velocity-tilt.md): draggable / swipeable card that tilts with speed.
+- [liquid-heart](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/liquid-heart.md): like button that fills like liquid.
+
+## Agent skill
+
+- [SKILL.md](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/SKILL.md): how an agent picks, installs and wires a component. Install into a project with `npx shadcn@latest add https://tusharxclaude.github.io/craft-motion/r/skill.json`.

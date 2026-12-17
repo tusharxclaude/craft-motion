@@ -1,0 +1,10 @@
+{
+  "name": "craft-motion",
+  "version": "0.1.0",
+  "description": "Ten Motion-powered shadcn components for high-craft UI transitions, with an agent skill that picks, installs and wires them.",
+  "author": { "name": "tusharxclaude" },
+  "homepage": "https://tusharxclaude.github.io/craft-motion",
+  "repository": "https://github.com/tusharxclaude/craft-motion",
+  "license": "MIT",
+  "keywords": ["shadcn", "motion", "animation", "react", "tailwind", "ui"]
+}

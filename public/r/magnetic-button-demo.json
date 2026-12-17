@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magnetic-button-demo",
+  "title": "Magnetic Button demo",
+  "description": "Example usage of Magnetic Button.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/default/examples/magnetic-button-demo.tsx",
+      "content": "\"use client\"\n\nimport { ArrowRight } from \"lucide-react\"\n\nimport { MagneticButton } from \"@/registry/default/ui/magnetic-button\"\n\nexport default function MagneticButtonDemo() {\n  return (\n    <MagneticButton>\n      Get started <ArrowRight className=\"size-4\" />\n    </MagneticButton>\n  )\n}\n",
+      "type": "registry:example"
+    },
+    {
+      "path": "registry/default/ui/magnetic-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { motion, useReducedMotion, useSpring, useTransform } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type MagneticButtonProps = Omit<\n  React.ComponentPropsWithoutRef<typeof motion.button>,\n  \"style\"\n> & {\n  /** Fraction of the cursor offset the button follows (0 to 1). */\n  strength?: number\n  /** Distance in px beyond the button's edge where the pull starts. */\n  radius?: number\n  /** How much further the label travels than the button, for depth. 0 disables. */\n  parallax?: number\n  style?: React.CSSProperties\n  /** Classes for the outer, non-moving hit area. */\n  wrapperClassName?: string\n}\n\nconst SPRING = { stiffness: 260, damping: 18, mass: 0.6 }\n\n/**\n * A button that leans toward the cursor as it gets close and springs back\n * when it leaves. Mouse only: touch and reduced-motion users get a plain button.\n */\nexport function MagneticButton({\n  strength = 0.35,\n  radius = 80,\n  parallax = 0.35,\n  className,\n  wrapperClassName,\n  children,\n  ...props\n}: MagneticButtonProps) {\n  // Measure the wrapper, which never moves, so the pull doesn't feed back on itself.\n  const wrapperRef = React.useRef<HTMLSpanElement>(null)\n  const reduceMotion = useReducedMotion()\n  const x = useSpring(0, SPRING)\n  const y = useSpring(0, SPRING)\n  const labelX = useTransform(x, (v) => v * parallax)\n  const labelY = useTransform(y, (v) => v * parallax)\n\n  React.useEffect(() => {\n    if (reduceMotion) return\n    const el = wrapperRef.current\n    if (!el) return\n\n    const reset = () => {\n      x.set(0)\n      y.set(0)\n    }\n\n    const onMove = (e: PointerEvent) => {\n      if (e.pointerType !== \"mouse\") return\n      const r = el.getBoundingClientRect()\n      const dx = e.clientX - (r.left + r.width / 2)\n      const dy = e.clientY - (r.top + r.height / 2)\n      // Distance from the button's edge (0 when inside).\n      const ox = Math.max(r.left - e.clientX, 0, e.clientX - r.right)\n      const oy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)\n      const d = Math.hypot(ox, oy)\n      if (d > radius) return reset()\n      // Ease the pull in as the cursor approaches, so entry is continuous.\n      const falloff = 1 - d / radius\n      x.set(dx * strength * falloff)\n      y.set(dy * strength * falloff)\n    }\n\n    window.addEventListener(\"pointermove\", onMove, { passive: true })\n    document.documentElement.addEventListener(\"pointerleave\", reset)\n    return () => {\n      window.removeEventListener(\"pointermove\", onMove)\n      document.documentElement.removeEventListener(\"pointerleave\", reset)\n    }\n  }, [reduceMotion, radius, strength, x, y])\n\n  return (\n    <span ref={wrapperRef} className={cn(\"inline-flex\", wrapperClassName)}>\n      <motion.button\n        type=\"button\"\n        style={{ x, y }}\n        className={cn(\n          \"inline-flex h-10 cursor-pointer items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground outline-none\",\n          \"focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50\",\n          className\n        )}\n        whileTap={reduceMotion ? undefined : { scale: 0.96 }}\n        {...props}\n      >\n        <motion.span\n          className=\"inline-flex items-center gap-2\"\n          style={parallax ? { x: labelX, y: labelY } : undefined}\n        >\n          {children as React.ReactNode}\n        </motion.span>\n      </motion.button>\n    </span>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:example"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-handoff",
+  "title": "Skeleton Handoff",
+  "description": "Loading skeleton crossfades into real content in place, with no layout shift.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/skeleton-handoff.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type SkeletonHandoffProps = Omit<\n  React.ComponentPropsWithoutRef<\"div\">,\n  \"children\"\n> & {\n  loading: boolean\n  /** Placeholder shown while loading. Size it like the real content. */\n  skeleton: React.ReactNode\n  children: React.ReactNode\n  /** Crossfade length in seconds. */\n  duration?: number\n}\n\n/**\n * Crossfades a loading skeleton into the real content in the same spot.\n * Both layers share one grid cell during the handoff, so the box never\n * collapses or jumps. Pair it with <SkeletonLine> so placeholder lines take\n * the exact line-height of the text they stand in for.\n */\nexport function SkeletonHandoff({\n  loading,\n  skeleton,\n  children,\n  duration = 0.35,\n  className,\n  ...props\n}: SkeletonHandoffProps) {\n  const reduceMotion = useReducedMotion()\n  const t = { duration: reduceMotion ? 0 : duration, ease: [0.2, 0, 0, 1] as const }\n\n  return (\n    <div\n      aria-busy={loading}\n      className={cn(\"grid *:[grid-area:1/1]\", className)}\n      {...props}\n    >\n      <AnimatePresence initial={false}>\n        {loading ? (\n          <motion.div\n            key=\"skeleton\"\n            aria-hidden\n            initial={{ opacity: 1 }}\n            exit={{ opacity: 0 }}\n            transition={t}\n          >\n            {skeleton}\n          </motion.div>\n        ) : (\n          <motion.div\n            key=\"content\"\n            initial={{ opacity: 0, filter: \"blur(4px)\" }}\n            animate={{ opacity: 1, filter: \"blur(0px)\" }}\n            transition={t}\n          >\n            {children}\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </div>\n  )\n}\n\nexport type SkeletonLineProps = React.ComponentPropsWithoutRef<\"span\"> & {\n  /** Any CSS width, e.g. \"60%\" or 120. */\n  width?: React.CSSProperties[\"width\"]\n}\n\n/**\n * One line of placeholder text. Its height is `1lh`, so give it the same\n * typography classes as the real text (e.g. `text-sm`) and the heights match.\n */\nexport function SkeletonLine({ width = \"100%\", className, style, ...props }: SkeletonLineProps) {\n  return (\n    <span\n      data-slot=\"skeleton-line\"\n      className={cn(\"flex h-[1lh] items-center\", className)}\n      style={{ width, ...style }}\n      {...props}\n    >\n      <span className=\"h-[0.75em] w-full animate-pulse rounded-sm bg-muted\" />\n    </span>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "motion",
+    "transition"
+  ],
+  "type": "registry:ui"
+}

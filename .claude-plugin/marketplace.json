@@ -1,0 +1,11 @@
+{
+  "name": "craft-motion",
+  "owner": { "name": "tusharxclaude" },
+  "plugins": [
+    {
+      "name": "craft-motion",
+      "source": "./",
+      "description": "Ten Motion-powered shadcn components for high-craft UI transitions, with an agent skill."
+    }
+  ]
+}

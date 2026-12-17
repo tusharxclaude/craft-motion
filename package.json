@@ -1,0 +1,39 @@
+{
+  "name": "craft-motion",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "registry:build": "shadcn build",
+    "typecheck": "tsc --noEmit",
+    "prebuild": "shadcn build"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shadcn": "^4.24.1",
+    "tw-animate-css": "^1.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  },
+  "license": "MIT",
+  "description": "Ten high-craft Motion transitions for shadcn/ui, with an agent skill.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tusharxclaude/craft-motion.git"
+  }
+}

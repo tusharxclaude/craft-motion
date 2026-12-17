@@ -1,0 +1,454 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "craft-motion",
+  "homepage": "https://tusharxclaude.github.io/craft-motion",
+  "items": [
+    {
+      "name": "toggle-squash",
+      "type": "registry:ui",
+      "title": "Toggle Squash",
+      "description": "Switch whose knob stretches as it slides, then settles round.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "motion",
+        "transition"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/toggle-squash.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hold-to-confirm",
+      "type": "registry:ui",
+      "title": "Hold to Confirm",
+      "description": "Press and hold while a ring fills; releasing early cancels. For risky actions.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "motion",
+        "transition"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/hold-to-confirm.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "magnetic-button",
+      "type": "registry:ui",
+      "title": "Magnetic Button",
+      "description": "Button that leans toward the cursor when it gets close.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "motion",
+        "transition"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/magnetic-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pill-tabs",
+      "type": "registry:ui",
+      "title": "Pill Tabs",
+      "description": "Tabs with a highlight pill that glides to the tapped tab.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "motion",
+        "transition"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/pill-tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-handoff",
+      "type": "registry:ui",
+      "title": "Skeleton Handoff",
+      "description": "Loading skeleton crossfades into real content in place, with no layout shift.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "motion",
+        "transition"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/skeleton-handoff.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress-button",
+      "type": "registry:ui",
+      "title": "Progress Button",
+      "description": "Button that shrinks into a spinner or bar after click, then shows a tick.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "motion",
+        "transition"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/progress-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "origin-menu",
+      "type": "registry:ui",
+      "title": "Origin Menu",
+      "description": "Dropdown menu that grows out of the trigger that opened it.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "motion",
+        "transition"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/origin-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "search-expand",
+      "type": "registry:ui",
+      "title": "Search Expand",
+      "description": "Search icon that widens into a full search input.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "categories": [
+        "motion",
+        "transition"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/search-expand.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "velocity-tilt",
+      "type": "registry:ui",
+      "title": "Velocity Tilt",
+      "description": "Draggable card that tilts in proportion to drag or swipe speed.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "motion",
+        "transition"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/velocity-tilt.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "liquid-heart",
+      "type": "registry:ui",
+      "title": "Liquid Heart",
+      "description": "Like button whose heart fills like liquid and wobbles.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "motion",
+        "transition"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/liquid-heart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-squash-demo",
+      "type": "registry:example",
+      "title": "Toggle Squash demo",
+      "description": "Example usage of Toggle Squash.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/toggle-squash-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/toggle-squash.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hold-to-confirm-demo",
+      "type": "registry:example",
+      "title": "Hold to Confirm demo",
+      "description": "Example usage of Hold to Confirm.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/hold-to-confirm-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/hold-to-confirm.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "magnetic-button-demo",
+      "type": "registry:example",
+      "title": "Magnetic Button demo",
+      "description": "Example usage of Magnetic Button.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/magnetic-button-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/magnetic-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pill-tabs-demo",
+      "type": "registry:example",
+      "title": "Pill Tabs demo",
+      "description": "Example usage of Pill Tabs.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/pill-tabs-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/pill-tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-handoff-demo",
+      "type": "registry:example",
+      "title": "Skeleton Handoff demo",
+      "description": "Example usage of Skeleton Handoff.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/skeleton-handoff-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/skeleton-handoff.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress-button-demo",
+      "type": "registry:example",
+      "title": "Progress Button demo",
+      "description": "Example usage of Progress Button.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/progress-button-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/progress-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "origin-menu-demo",
+      "type": "registry:example",
+      "title": "Origin Menu demo",
+      "description": "Example usage of Origin Menu.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/origin-menu-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/origin-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "search-expand-demo",
+      "type": "registry:example",
+      "title": "Search Expand demo",
+      "description": "Example usage of Search Expand.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/search-expand-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/search-expand.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "velocity-tilt-demo",
+      "type": "registry:example",
+      "title": "Velocity Tilt demo",
+      "description": "Example usage of Velocity Tilt.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/velocity-tilt-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/velocity-tilt.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "liquid-heart-demo",
+      "type": "registry:example",
+      "title": "Liquid Heart demo",
+      "description": "Example usage of Liquid Heart.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/liquid-heart-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/liquid-heart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skill",
+      "type": "registry:item",
+      "title": "craft-motion agent skill",
+      "description": "Installs the craft-motion Agent Skill into .claude/skills so coding agents know when and how to use each transition.",
+      "files": [
+        {
+          "path": "skills/craft-motion/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/SKILL.md"
+        },
+        {
+          "path": "skills/craft-motion/references/toggle-squash.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/toggle-squash.md"
+        },
+        {
+          "path": "skills/craft-motion/references/hold-to-confirm.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/hold-to-confirm.md"
+        },
+        {
+          "path": "skills/craft-motion/references/magnetic-button.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/magnetic-button.md"
+        },
+        {
+          "path": "skills/craft-motion/references/pill-tabs.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/pill-tabs.md"
+        },
+        {
+          "path": "skills/craft-motion/references/skeleton-handoff.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/skeleton-handoff.md"
+        },
+        {
+          "path": "skills/craft-motion/references/progress-button.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/progress-button.md"
+        },
+        {
+          "path": "skills/craft-motion/references/origin-menu.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/origin-menu.md"
+        },
+        {
+          "path": "skills/craft-motion/references/search-expand.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/search-expand.md"
+        },
+        {
+          "path": "skills/craft-motion/references/velocity-tilt.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/velocity-tilt.md"
+        },
+        {
+          "path": "skills/craft-motion/references/liquid-heart.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/liquid-heart.md"
+        }
+      ]
+    }
+  ]
+}
