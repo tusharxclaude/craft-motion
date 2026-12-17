@@ -195,6 +195,173 @@
       ]
     },
     {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "Copy button whose icon morphs into a drawn tick while the label swaps to Copied, at a fixed width.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "motion",
+        "transition",
+        "button",
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-flow",
+      "type": "registry:ui",
+      "title": "Number Flow",
+      "description": "Number whose digits roll one by one, up when it rises and down when it falls, with no layout shift.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "motion",
+        "transition",
+        "data",
+        "text"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/number-flow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stacked-toasts",
+      "type": "registry:ui",
+      "title": "Stacked Toasts",
+      "description": "toast() plus a Toaster: older toasts peek behind the newest, fan out on hover or focus, swipe to dismiss.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "categories": [
+        "motion",
+        "transition",
+        "feedback",
+        "overlay"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/stacked-toasts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "text-morph",
+      "type": "registry:ui",
+      "title": "Text Morph",
+      "description": "Label that changes by keeping shared letters and morphing the rest, e.g. Continue to Confirm.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "motion",
+        "transition",
+        "text"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/text-morph.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "morphing-popover",
+      "type": "registry:ui",
+      "title": "Morphing Popover",
+      "description": "Trigger that grows into its own panel and folds back on close, with focus handled.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "motion",
+        "transition",
+        "overlay"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/morphing-popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "border-beam",
+      "type": "registry:ui",
+      "title": "Border Beam",
+      "description": "A small light that travels around a card or input border.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "motion",
+        "transition",
+        "decoration"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/border-beam.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gooey-merge",
+      "type": "registry:ui",
+      "title": "Gooey Merge",
+      "description": "Button whose actions stretch out of it and melt back in, using an SVG goo filter.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "categories": [
+        "motion",
+        "transition",
+        "button",
+        "menu"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/gooey-merge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bot-avatar",
+      "type": "registry:ui",
+      "title": "Bot Avatar",
+      "description": "Small animated face for an AI agent with idle, listening and talking states.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "motion",
+        "transition",
+        "avatar",
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/bot-avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle-squash-demo",
       "type": "registry:example",
       "title": "Toggle Squash demo",
@@ -388,10 +555,169 @@
       ]
     },
     {
+      "name": "copy-button-demo",
+      "type": "registry:example",
+      "title": "Copy Button demo",
+      "description": "Example usage of Copy Button.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/copy-button-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-flow-demo",
+      "type": "registry:example",
+      "title": "Number Flow demo",
+      "description": "Example usage of Number Flow.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/number-flow-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/number-flow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stacked-toasts-demo",
+      "type": "registry:example",
+      "title": "Stacked Toasts demo",
+      "description": "Example usage of Stacked Toasts.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/stacked-toasts-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/stacked-toasts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "text-morph-demo",
+      "type": "registry:example",
+      "title": "Text Morph demo",
+      "description": "Example usage of Text Morph.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/text-morph-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/text-morph.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "morphing-popover-demo",
+      "type": "registry:example",
+      "title": "Morphing Popover demo",
+      "description": "Example usage of Morphing Popover.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/morphing-popover-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/morphing-popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "border-beam-demo",
+      "type": "registry:example",
+      "title": "Border Beam demo",
+      "description": "Example usage of Border Beam.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/border-beam-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/border-beam.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gooey-merge-demo",
+      "type": "registry:example",
+      "title": "Gooey Merge demo",
+      "description": "Example usage of Gooey Merge.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/gooey-merge-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/gooey-merge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bot-avatar-demo",
+      "type": "registry:example",
+      "title": "Bot Avatar demo",
+      "description": "Example usage of Bot Avatar.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/examples/bot-avatar-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "registry/default/ui/bot-avatar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/pill-tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "skill",
       "type": "registry:item",
       "title": "craft-motion agent skill",
-      "description": "Installs the craft-motion Agent Skill into .claude/skills so coding agents know when and how to use each transition.",
+      "description": "Installs the craft-motion Agent Skill into .claude/skills so coding agents know when and how to use each component.",
       "files": [
         {
           "path": "skills/craft-motion/SKILL.md",
@@ -447,6 +773,46 @@
           "path": "skills/craft-motion/references/liquid-heart.md",
           "type": "registry:file",
           "target": "~/.claude/skills/craft-motion/references/liquid-heart.md"
+        },
+        {
+          "path": "skills/craft-motion/references/copy-button.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/copy-button.md"
+        },
+        {
+          "path": "skills/craft-motion/references/number-flow.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/number-flow.md"
+        },
+        {
+          "path": "skills/craft-motion/references/stacked-toasts.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/stacked-toasts.md"
+        },
+        {
+          "path": "skills/craft-motion/references/text-morph.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/text-morph.md"
+        },
+        {
+          "path": "skills/craft-motion/references/morphing-popover.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/morphing-popover.md"
+        },
+        {
+          "path": "skills/craft-motion/references/border-beam.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/border-beam.md"
+        },
+        {
+          "path": "skills/craft-motion/references/gooey-merge.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/gooey-merge.md"
+        },
+        {
+          "path": "skills/craft-motion/references/bot-avatar.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/craft-motion/references/bot-avatar.md"
         }
       ]
     }

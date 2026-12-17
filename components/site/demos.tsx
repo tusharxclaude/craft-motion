@@ -2,6 +2,14 @@
 
 import type { ComponentType } from "react"
 
+import CopyButtonDemo from "@/registry/default/examples/copy-button-demo"
+import NumberFlowDemo from "@/registry/default/examples/number-flow-demo"
+import StackedToastsDemo from "@/registry/default/examples/stacked-toasts-demo"
+import TextMorphDemo from "@/registry/default/examples/text-morph-demo"
+import MorphingPopoverDemo from "@/registry/default/examples/morphing-popover-demo"
+import BorderBeamDemo from "@/registry/default/examples/border-beam-demo"
+import GooeyMergeDemo from "@/registry/default/examples/gooey-merge-demo"
+import BotAvatarDemo from "@/registry/default/examples/bot-avatar-demo"
 import HoldToConfirmDemo from "@/registry/default/examples/hold-to-confirm-demo"
 import LiquidHeartDemo from "@/registry/default/examples/liquid-heart-demo"
 import MagneticButtonDemo from "@/registry/default/examples/magnetic-button-demo"
@@ -24,6 +32,14 @@ const demos: Record<string, ComponentType> = {
   "search-expand": SearchExpandDemo,
   "velocity-tilt": VelocityTiltDemo,
   "liquid-heart": LiquidHeartDemo,
+  "copy-button": CopyButtonDemo,
+  "number-flow": NumberFlowDemo,
+  "stacked-toasts": StackedToastsDemo,
+  "text-morph": TextMorphDemo,
+  "morphing-popover": MorphingPopoverDemo,
+  "border-beam": BorderBeamDemo,
+  "gooey-merge": GooeyMergeDemo,
+  "bot-avatar": BotAvatarDemo,
 }
 
 export function Demo({ name }: { name: string }) {

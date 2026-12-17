@@ -11,7 +11,7 @@ export default function Home() {
         </p>
         <h1 className="text-4xl font-semibold tracking-tight">craft-motion</h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Ten high-craft transitions you can copy into any shadcn project with one command. Each one
+          Eighteen high-craft transitions you can copy into any shadcn project with one command. Each one
           is a single file you own, built on Motion, accessible by keyboard, and calm under{" "}
           <code className="text-sm">prefers-reduced-motion</code>.
         </p>

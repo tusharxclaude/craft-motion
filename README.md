@@ -2,7 +2,7 @@
 
 **[Live demo](https://tusharxclaude.github.io/craft-motion)**
 
-Ten high-craft UI transitions for [shadcn/ui](https://ui.shadcn.com), built on [Motion](https://motion.dev). Each one is a single file the shadcn CLI copies into your project, so you own the code. Ships with an [Agent Skill](skills/craft-motion/SKILL.md) so Claude Code, Codex, Cursor and other agents know when and how to use them.
+Eighteen high-craft UI transitions for [shadcn/ui](https://ui.shadcn.com), built on [Motion](https://motion.dev). Each one is a single file the shadcn CLI copies into your project, so you own the code. Ships with an [Agent Skill](skills/craft-motion/SKILL.md) so Claude Code, Codex, Cursor and other agents know when and how to use them.
 
 | # | Component | What it does |
 | --- | --- | --- |
@@ -16,8 +16,16 @@ Ten high-craft UI transitions for [shadcn/ui](https://ui.shadcn.com), built on [
 | 08 | `search-expand` | Search icon widens into a full search field |
 | 09 | `velocity-tilt` | Card tilts in proportion to drag / swipe speed |
 | 10 | `liquid-heart` | Like heart fills like liquid and wobbles |
+| 11 | `copy-button` | Copy icon morphs into a drawn tick, label swaps, width fixed |
+| 12 | `number-flow` | Digits roll up or down on their own, no layout shift |
+| 13 | `stacked-toasts` | `toast()` + `Toaster`: stacked, fan out on hover, swipe to dismiss |
+| 14 | `text-morph` | Label keeps shared letters and morphs the rest |
+| 15 | `morphing-popover` | Trigger grows into its own panel, folds back on close |
+| 16 | `border-beam` | A small light travels around a card or input border |
+| 17 | `gooey-merge` | Action blobs stretch out of a button and melt back in |
+| 18 | `bot-avatar` | AI agent face with idle, listening and talking states |
 
-Every component is keyboard accessible, respects `prefers-reduced-motion`, uses shadcn theme tokens, and depends only on `motion` (plus `lucide-react` for `search-expand`). No Radix or Base UI, so it works with either shadcn style.
+Every component is keyboard accessible, respects `prefers-reduced-motion`, uses shadcn theme tokens, and depends only on `motion` (plus `lucide-react` for `search-expand`, `stacked-toasts` and `gooey-merge`). No Radix or Base UI, so it works with either shadcn style.
 
 ## Install
 
@@ -86,6 +94,10 @@ npm run dev
 ```
 
 `npm run registry:build` regenerates `public/r/*.json` from `registry.json` (it also runs before `npm run build`). Pushing to `main` deploys the site and registry to GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Credits
+
+`border-beam`, `gooey-merge` and `bot-avatar` are inspired by effects showcased on [libraries.dev](https://libraries.dev); they are written from scratch.
 
 ## License
 

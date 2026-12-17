@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "border-beam",
+  "title": "Border Beam",
+  "description": "A small light that travels around a card or input border.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/border-beam.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { motion, useReducedMotion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type BorderBeamProps = Omit<React.ComponentPropsWithoutRef<\"div\">, \"children\"> & {\n  /** Length of the light, in px. */\n  size?: number\n  /** Seconds for one lap. */\n  duration?: number\n  /** Seconds to wait before the first lap. */\n  delay?: number\n  /** Width of the border the beam lights up, in px. Match your border. */\n  borderWidth?: number\n  /** Corner radius of the path, in px. Defaults to the parent's radius. */\n  radius?: number\n  colorFrom?: string\n  colorTo?: string\n  /** Travel counter-clockwise. */\n  reverse?: boolean\n}\n\n/**\n * A small light that travels around its parent's border. Drop it inside any\n * `relative` element with a border (a card, an input wrapper); it fills the\n * parent, follows its rounded corners, and only paints on the border ring.\n */\nexport function BorderBeam({\n  size = 72,\n  duration = 6,\n  delay = 0,\n  borderWidth = 1,\n  radius: radiusProp,\n  colorFrom = \"#38bdf8\",\n  colorTo = \"#a78bfa\",\n  reverse = false,\n  className,\n  style,\n  ...props\n}: BorderBeamProps) {\n  const ref = React.useRef<HTMLDivElement>(null)\n  const reduceMotion = useReducedMotion()\n  const [radius, setRadius] = React.useState(radiusProp ?? 0)\n\n  React.useLayoutEffect(() => {\n    if (radiusProp !== undefined) return setRadius(radiusProp)\n    const parent = ref.current?.parentElement\n    if (parent) setRadius(parseFloat(getComputedStyle(parent).borderTopLeftRadius) || 0)\n  }, [radiusProp])\n\n  // Paint only the border ring: the padding box is cut out of the border box.\n  const ring = \"linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0) border-box\"\n\n  return (\n    <div\n      ref={ref}\n      aria-hidden\n      className={cn(\"pointer-events-none absolute -inset-[var(--beam-width)] rounded-[inherit] border-solid border-transparent\", className)}\n      style={\n        {\n          \"--beam-width\": `${borderWidth}px`,\n          borderWidth,\n          mask: ring,\n          maskComposite: \"exclude\",\n          WebkitMask: ring,\n          WebkitMaskComposite: \"xor\",\n          ...style,\n        } as React.CSSProperties\n      }\n      {...props}\n    >\n      <motion.div\n        className=\"absolute aspect-square\"\n        style={{\n          width: size,\n          offsetPath: `rect(0 auto auto 0 round ${radius}px)`,\n          background: `linear-gradient(to ${reverse ? \"left\" : \"right\"}, transparent, ${colorFrom}, ${colorTo})`,\n        }}\n        initial={{ offsetDistance: reverse ? \"100%\" : \"0%\" }}\n        animate={\n          reduceMotion\n            ? { offsetDistance: \"12%\" }\n            : { offsetDistance: reverse ? [\"100%\", \"0%\"] : [\"0%\", \"100%\"] }\n        }\n        transition={\n          reduceMotion\n            ? { duration: 0 }\n            : { duration, delay, ease: \"linear\", repeat: Infinity }\n        }\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "motion",
+    "transition",
+    "decoration"
+  ],
+  "type": "registry:ui"
+}

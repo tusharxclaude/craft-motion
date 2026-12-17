@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "craft-motion",
-  description: "Ten high-craft Motion transitions for shadcn/ui",
+  description: "Eighteen high-craft Motion transitions for shadcn/ui",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

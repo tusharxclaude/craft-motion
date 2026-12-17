@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-morph",
+  "title": "Text Morph",
+  "description": "Label that changes by keeping shared letters and morphing the rest, e.g. Continue to Confirm.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/text-morph.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport {\n  AnimatePresence,\n  motion,\n  useReducedMotion,\n  type Transition,\n} from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst MOVE: Transition = { type: \"spring\", stiffness: 380, damping: 32, mass: 0.7 }\nconst FADE: Transition = { duration: 0.2, ease: \"easeOut\" }\n\nexport type TextMorphProps = Omit<React.ComponentPropsWithoutRef<\"span\">, \"children\"> & {\n  /** The text to show. Change it and shared letters glide to their new places. */\n  children: string\n  transition?: Transition\n}\n\n/** Key each character by itself plus its occurrence count, so the second \"n\"\n * in the old text pairs with the second \"n\" in the new one. */\nfunction toLetters(text: string) {\n  const seen = new Map<string, number>()\n  return Array.from(text).map((char) => {\n    const n = seen.get(char) ?? 0\n    seen.set(char, n + 1)\n    return { key: `${char}-${n}`, char: char === \" \" ? \" \" : char }\n  })\n}\n\n/**\n * Text that changes by keeping the letters both strings share and morphing\n * the rest: shared letters slide to their new positions while the others\n * fade and blur in or out. \"Continue\" → \"Confirm\" keeps C, o, n and i.\n */\nexport function TextMorph({\n  children,\n  transition = MOVE,\n  className,\n  ...props\n}: TextMorphProps) {\n  const reduceMotion = useReducedMotion()\n  const id = React.useId()\n  const letters = toLetters(children)\n  const measureRef = React.useRef<HTMLSpanElement>(null)\n  const [width, setWidth] = React.useState<number>()\n\n  React.useLayoutEffect(() => {\n    const el = measureRef.current\n    if (!el) return\n    const update = () => setWidth(el.getBoundingClientRect().width)\n    update()\n    const observer = new ResizeObserver(update)\n    observer.observe(el)\n    return () => observer.disconnect()\n  }, [children])\n\n  return (\n    <span className={cn(\"relative inline-flex whitespace-pre\", className)} {...props}>\n      <span className=\"sr-only\">{children}</span>\n      {/* Invisible copy of the target text: its width is what we animate to. */}\n      <span ref={measureRef} aria-hidden className=\"invisible absolute whitespace-pre\">\n        {children}\n      </span>\n      <motion.span\n        aria-hidden\n        className=\"inline-flex\"\n        initial={false}\n        animate={width === undefined ? undefined : { width }}\n        transition={reduceMotion ? { duration: 0 } : transition}\n      >\n        <AnimatePresence mode=\"popLayout\" initial={false}>\n          {letters.map((letter) => (\n            <motion.span\n              key={`${id}-${letter.key}`}\n              layout={reduceMotion ? false : \"position\"}\n              initial={reduceMotion ? false : { opacity: 0, filter: \"blur(3px)\", y: 2 }}\n              animate={{ opacity: 1, filter: \"blur(0px)\", y: 0 }}\n              exit={\n                reduceMotion\n                  ? { opacity: 0, transition: { duration: 0 } }\n                  : { opacity: 0, filter: \"blur(3px)\", y: -2, transition: FADE }\n              }\n              transition={reduceMotion ? { duration: 0 } : { ...transition, opacity: FADE, filter: FADE }}\n              className=\"inline-block\"\n            >\n              {letter.char}\n            </motion.span>\n          ))}\n        </AnimatePresence>\n      </motion.span>\n    </span>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "motion",
+    "transition",
+    "text"
+  ],
+  "type": "registry:ui"
+}

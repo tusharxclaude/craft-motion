@@ -1,6 +1,6 @@
 # craft-motion
 
-> Ten Motion-powered shadcn/ui components for high-craft UI transitions. Install any one with `npx shadcn@latest add https://tusharxclaude.github.io/craft-motion/r/<name>.json`; it lands in components/ui/<name>.tsx. All are client components, keyboard accessible, respect prefers-reduced-motion, and depend on `motion`.
+> Eighteen Motion-powered shadcn/ui components for high-craft UI transitions. Install any one with `npx shadcn@latest add https://tusharxclaude.github.io/craft-motion/r/<name>.json`; it lands in components/ui/<name>.tsx. All are client components, keyboard accessible, respect prefers-reduced-motion, and depend on `motion`.
 
 ## Components
 
@@ -14,6 +14,14 @@
 - [search-expand](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/search-expand.md): search icon that widens into a field.
 - [velocity-tilt](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/velocity-tilt.md): draggable / swipeable card that tilts with speed.
 - [liquid-heart](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/liquid-heart.md): like button that fills like liquid.
+- [copy-button](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/copy-button.md): copy button whose icon morphs into a drawn tick, fixed width.
+- [number-flow](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/number-flow.md): number whose digits roll up or down on change, no layout shift.
+- [stacked-toasts](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/stacked-toasts.md): toast() and Toaster: stacked toasts that fan out, swipe to dismiss, pause on hover.
+- [text-morph](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/text-morph.md): label that morphs between strings, keeping shared letters.
+- [morphing-popover](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/morphing-popover.md): trigger that grows into its own panel and folds back.
+- [border-beam](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/border-beam.md): light that travels around a card or input border.
+- [gooey-merge](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/gooey-merge.md): action button whose blobs stretch out and melt back (SVG goo).
+- [bot-avatar](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/bot-avatar.md): animated AI agent face with idle, listening and talking states.
 
 ## Agent skill
 

@@ -1,6 +1,6 @@
 ---
 name: craft-motion
-description: Ten Motion-powered shadcn components for high-craft transitions. Use when a React/shadcn UI needs a switch, a destructive or irreversible action, a hero call-to-action, tabs or a segmented control, a loading-to-content swap, an async submit button, a dropdown or overflow menu, a compact search field, a swipeable or draggable card, or a like/favourite button.
+description: Eighteen Motion-powered shadcn components for high-craft transitions. Use when a React/shadcn UI needs a switch, a destructive or irreversible action, a hero call-to-action, tabs or a segmented control, a loading-to-content swap, an async submit button, a dropdown or overflow menu, a compact search field, a swipeable or draggable card, a like/favourite button, a copy button, an animated number or counter, toast notifications, a label whose text changes, a popover or inline form from a button, a glowing border, a floating action menu, or an AI agent avatar.
 ---
 
 # craft-motion
@@ -23,6 +23,14 @@ Match the UI you are building to one row. If none fits, this skill does not appl
 | A search field in a tight header or toolbar | `search-expand` | `SearchExpand` |
 | A draggable or swipe-to-dismiss card, a card stack | `velocity-tilt` | `VelocityTilt` |
 | A like, favourite, or upvote toggle | `liquid-heart` | `LiquidHeart` |
+| A copy-to-clipboard button (code, command, link, key) | `copy-button` | `CopyButton` |
+| A price, counter, stat or any number that changes | `number-flow` | `NumberFlow` |
+| Toast / snackbar notifications | `stacked-toasts` | `toast`, `Toaster` |
+| A button or label whose text changes with state ("Continue" → "Confirm") | `text-morph` | `TextMorph` |
+| A button that opens a small inline panel or form (feedback, quick add, share) | `morphing-popover` | `MorphingPopover`, `MorphingPopoverTrigger`, `MorphingPopoverContent`, `MorphingPopoverClose`, `useMorphingPopover` |
+| A highlighted card or input (featured plan, AI prompt box) | `border-beam` | `BorderBeam` |
+| A floating action button that splits into actions, or shapes that melt together | `gooey-merge` | `GooeyMerge`, `Gooey`, `GooeyFilter` |
+| An avatar for an AI agent or assistant that reflects its status | `bot-avatar` | `BotAvatar` |
 
 ## 2. Install
 
@@ -32,7 +40,7 @@ Check `components/ui/<name>.tsx` first; if it exists, it is already installed: u
 npx shadcn@latest add https://tusharxclaude.github.io/craft-motion/r/<name>.json
 ```
 
-If `components.json` maps a `@craft` registry, `npx shadcn@latest add @craft/<name>` works too; the GitHub shorthand `tusharxclaude/craft-motion/<name>` is the fallback when the site is unreachable. The CLI installs `motion` (and `lucide-react` for `search-expand`) and rewrites imports to the project's aliases. Import from the installed path, e.g. `import { PillTabs } from "@/components/ui/pill-tabs"`.
+If `components.json` maps a `@craft` registry, `npx shadcn@latest add @craft/<name>` works too; the GitHub shorthand `tusharxclaude/craft-motion/<name>` is the fallback when the site is unreachable. The CLI installs `motion` (and `lucide-react` for `search-expand`, `stacked-toasts` and `gooey-merge`) and rewrites imports to the project's aliases. Import from the installed path, e.g. `import { PillTabs } from "@/components/ui/pill-tabs"`.
 
 Done when the file exists under the project's `ui` alias and `motion` is in `package.json`.
 
