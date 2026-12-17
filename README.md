@@ -1,6 +1,6 @@
 # craft-motion
 
-**[Live demo](https://tusharxclaude.github.io/craft-motion)**
+**[Live demo](https://tusharxclaude.github.io/craft-motion)**: every component has a page with a large demo, a props playground, and a **Copy prompt** button that hands Claude Code, Cursor or Codex the install line, your settings and every prop in one paste.
 
 Eighteen high-craft UI transitions for [shadcn/ui](https://ui.shadcn.com), built on [Motion](https://motion.dev). Each one is a single file the shadcn CLI copies into your project, so you own the code. Ships with an [Agent Skill](skills/craft-motion/SKILL.md) so Claude Code, Codex, Cursor and other agents know when and how to use them.
 

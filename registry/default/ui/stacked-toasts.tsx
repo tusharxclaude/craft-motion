@@ -38,6 +38,8 @@ export type ToastOptions = {
   /** ms before it closes itself. Infinity keeps it until dismissed. */
   duration?: number
   action?: { label: string; onClick: () => void }
+  /** Send to the Toaster with this `id` instead of the default one. */
+  toasterId?: string
 }
 
 export type ToastData = ToastOptions & { id: string; title: React.ReactNode }
@@ -97,6 +99,8 @@ const POSITIONS = {
 } as const
 
 export type ToasterProps = {
+  /** Only show toasts sent with this `toasterId`. Omit for the default Toaster. */
+  id?: string
   position?: keyof typeof POSITIONS
   /** Default duration in ms for toasts that don't set one. */
   duration?: number
@@ -118,6 +122,7 @@ export type ToasterProps = {
  * or the tab is hidden.
  */
 export function Toaster({
+  id,
   position = "bottom-right",
   duration = 4000,
   visibleToasts = 3,
@@ -127,7 +132,8 @@ export function Toaster({
   className,
   toastClassName,
 }: ToasterProps) {
-  const list = React.useSyncExternalStore(subscribe, () => toasts, () => EMPTY)
+  const all = React.useSyncExternalStore(subscribe, () => toasts, () => EMPTY)
+  const list = React.useMemo(() => all.filter((t) => t.toasterId === id), [all, id])
   const [heights, setHeights] = React.useState<Record<string, number>>({})
   const [hovered, setHovered] = React.useState(false)
   const [focused, setFocused] = React.useState(false)

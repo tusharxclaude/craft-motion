@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { Demo } from "@/components/site/demos"
 import { CopyCommand } from "@/components/site/copy-command"
 import { GITHUB_URL, components, installCommand } from "@/lib/site"
@@ -22,6 +24,10 @@ export default function Home() {
         <p className="mt-3 text-sm text-muted-foreground">
           The second command installs the agent skill, so Claude Code and other agents know when and
           how to use each component.{" "}
+          <Link href="/components/toggle-squash" className="underline underline-offset-4 hover:text-foreground">
+            Browse the playgrounds
+          </Link>{" "}
+          ·{" "}
           <a href={GITHUB_URL} className="underline underline-offset-4 hover:text-foreground">
             GitHub
           </a>
@@ -44,17 +50,27 @@ export default function Home() {
                   <span className="mr-2 font-mono text-xs text-muted-foreground">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  {item.title}
+                  <Link href={`/components/${item.name}`} className="hover:underline hover:underline-offset-4">
+                    {item.title}
+                  </Link>
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
               </div>
               <CopyCommand command={installCommand(item.name)} />
-              <a
-                href={`${GITHUB_URL}/blob/main/registry/default/ui/${item.name}.tsx`}
-                className="text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-              >
-                View source
-              </a>
+              <div className="flex gap-4 text-xs">
+                <Link
+                  href={`/components/${item.name}`}
+                  className="font-medium underline-offset-4 hover:underline"
+                >
+                  Playground and props →
+                </Link>
+                <a
+                  href={`${GITHUB_URL}/blob/main/registry/default/ui/${item.name}.tsx`}
+                  className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                >
+                  View source
+                </a>
+              </div>
             </div>
           </section>
         ))}

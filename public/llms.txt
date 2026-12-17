@@ -23,6 +23,10 @@
 - [gooey-merge](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/gooey-merge.md): action button whose blobs stretch out and melt back (SVG goo).
 - [bot-avatar](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/references/bot-avatar.md): animated AI agent face with idle, listening and talking states.
 
+## Docs
+
+- Each component has a playground and the full API at https://tusharxclaude.github.io/craft-motion/components/<name>/
+
 ## Agent skill
 
 - [SKILL.md](https://github.com/tusharxclaude/craft-motion/blob/main/skills/craft-motion/SKILL.md): how an agent picks, installs and wires a component. Install into a project with `npx shadcn@latest add https://tusharxclaude.github.io/craft-motion/r/skill.json`.

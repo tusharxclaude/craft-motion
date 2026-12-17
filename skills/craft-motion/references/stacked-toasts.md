@@ -25,11 +25,13 @@ toast.dismiss(id) // or toast.dismiss() for all
 | `type` | `"default" \| "success" \| "error"` | `"default"` |
 | `duration` | `number` (ms), `Infinity` to persist | Toaster's `duration` |
 | `action` | `{ label: string; onClick: () => void }` | |
+| `toasterId` | `string` (target a `Toaster` with that `id`) | default Toaster |
 
 `Toaster` props:
 
 | Prop | Type | Default |
 | --- | --- | --- |
+| `id` | `string` (shows only toasts with that `toasterId`) | |
 | `position` | `"bottom-right" \| "bottom-left" \| "bottom-center" \| "top-right" \| "top-left" \| "top-center"` | `"bottom-right"` |
 | `duration` | `number` (ms) | `4000` |
 | `visibleToasts` | `number` | `3` |
@@ -38,4 +40,4 @@ toast.dismiss(id) // or toast.dismiss() for all
 | `label` | `string` | `"Notifications"` |
 | `className`, `toastClassName` | `string` | |
 
-Gotchas: the list is a polite `aria-live` region and error toasts use `role="alert"`. Alt+T focuses the newest toast; Escape or Delete dismisses the focused one. Each toast has a dismiss button. Render only one `Toaster`: every mounted one shows the same toasts. Depends on `lucide-react` for icons.
+Gotchas: the list is a polite `aria-live` region and error toasts use `role="alert"`. Alt+T focuses the newest toast; Escape or Delete dismisses the focused one. Each toast has a dismiss button. Mount one default `Toaster`; extra ones need an `id`, and toasts reach them via `toasterId`. Depends on `lucide-react` for icons.
